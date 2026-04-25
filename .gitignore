@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 bin/
 obj/
 node_modules/
@@ -6,3 +7,22 @@ dist/
 .vscode/
 *.user
 .env
+=======
+# Node
+node_modules/
+dist/
+
+# .NET
+bin/
+obj/
+
+# VS / VSCode
+.vs/
+.vscode/
+
+# Env
+.env
+
+# Logs
+*.log
+>>>>>>> 8c1ba3bf6f85fbbb7a671a9442cd000a62a0cadf
