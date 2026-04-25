@@ -1,5 +1,6 @@
 using Dispatch.Api.DTOs;
 using Dispatch.Api.Services.Interfaces;
+using System.Threading.Tasks;
 
 namespace Dispatch.Api.Services;
 
