@@ -1,0 +1,51 @@
+CREATE DATABASE DispatchDashboardDb;
+GO
+
+USE DispatchDashboardDb;
+GO
+
+CREATE TABLE Incidents (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Address NVARCHAR(255) NOT NULL,
+    Latitude FLOAT NOT NULL,
+    Longitude FLOAT NOT NULL,
+    Priority NVARCHAR(20) NOT NULL,
+    Description NVARCHAR(1000) NOT NULL,
+    Status NVARCHAR(30) NOT NULL DEFAULT 'Open',
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    AssignedAt DATETIME2 NULL,
+    ClosedAt DATETIME2 NULL
+);
+GO
+
+CREATE TABLE Units (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    UnitCode NVARCHAR(20) NOT NULL UNIQUE,
+    UnitType NVARCHAR(20) NOT NULL,
+    Status NVARCHAR(30) NOT NULL DEFAULT 'Available',
+    Latitude FLOAT NOT NULL,
+    Longitude FLOAT NOT NULL,
+    LastUpdatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
+);
+GO
+
+CREATE TABLE Assignments (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    IncidentId INT NOT NULL,
+    UnitId INT NOT NULL,
+    AssignedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    ResponseTimeSeconds INT NOT NULL,
+    CONSTRAINT FK_Assignments_Incidents FOREIGN KEY (IncidentId) REFERENCES Incidents(Id),
+    CONSTRAINT FK_Assignments_Units FOREIGN KEY (UnitId) REFERENCES Units(Id)
+);
+GO
+
+CREATE TABLE AuditLogs (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    EntityType NVARCHAR(50) NOT NULL,
+    EntityId INT NOT NULL,
+    Action NVARCHAR(100) NOT NULL,
+    Details NVARCHAR(1000) NULL,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
+);
+GO
